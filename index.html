@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Randi Franco Taroreh — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Syne', sans-serif; background-color: #0b0a17; color: #ffffff; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* NAVBAR */
+    .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 50px; background-color: #0b091a; border-bottom: 1px solid #1a1a2e; position: sticky; top: 0; z-index: 100; }
+    .nav-logo { font-size: 20px; color: #ffffff; font-family: 'DM Mono', monospace; }
+    .nav-logo strong { color: #00d4ff; }
+    .nav-links { display: flex; gap: 40px; }
+    .nav-links a { color: #888; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
+    .nav-links a.active { color: #ffffff; border-bottom: 1px solid #ffffff; padding-bottom: 2px; }
+    .nav-links a:hover { color: #ffffff; }
+
+    /* HERO */
+    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding-top: 30px; }
+    .hero-main { display: flex; justify-content: space-between; align-items: center; padding: 20px 50px 0; gap: 40px; flex: 1; }
+    .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 12px; color: #00d4ff; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 20px; }
+    .hero-name { font-family: 'Syne', sans-serif; font-size: clamp(48px, 6vw, 80px); font-weight: 800; line-height: 0.95; letter-spacing: -2px; }
+    .hero-name .line-3 { color: #00d4ff; }
+    .hero-role { margin-top: 24px; display: flex; align-items: center; gap: 16px; font-family: 'DM Mono', monospace; font-size: 14px; color: #666; }
+    .hero-role-line { width: 40px; height: 1px; background: #333; }
+
+    .hero-right { display: flex; flex-direction: column; align-items: center; gap: 16px; flex-shrink: 0; padding-bottom: 32px; }
+    .hero-photo { height: 500px; display: block; object-fit: cover; }
+    .glitch-badge { background: #000; color: #00d4ff; padding: 8px 16px; font-family: 'DM Mono', monospace; font-size: 11px; font-weight: bold; border-left: 2px solid #00d4ff; letter-spacing: 2px; align-self: flex-start; margin-left: 8px; }
+    .hero-info-card { display: flex; justify-content: space-around; width: 100%; background: rgba(20,20,30,0.9); border: 1px solid #1a1a2e; border-radius: 10px; padding: 14px 10px; margin-bottom: 8px; }
+    .hero-info-item { text-align: center; }
+    .hero-info-num { font-size: 20px; font-weight: 800; color: #00d4ff; font-family: 'Syne', sans-serif; }
+    .hero-info-label { font-size: 10px; color: #555; text-transform: uppercase; letter-spacing: 2px; margin-top: 4px; font-family: 'DM Mono', monospace; }
+
+    .hero-bottom { border-top: 1px solid #1a1a2e; padding: 32px 50px 40px; display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+    .hero-desc { font-size: 15px; line-height: 1.8; color: #aaa; max-width: 500px; }
+    .hero-desc strong { color: #ffffff; }
+    .hero-cta { display: flex; gap: 16px; flex-shrink: 0; }
+    .btn-primary { background: #00d4ff; color: #0b0a17; padding: 10px 28px; border-radius: 8px; font-weight: 700; font-size: 13px; font-family: 'DM Mono', monospace; }
+    .btn-secondary { background: transparent; color: #888; padding: 10px 28px; border-radius: 8px; border: 1px solid #333; font-size: 13px; font-family: 'DM Mono', monospace; }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-secondary:hover { border-color: #00d4ff; color: #00d4ff; }
+
+    /* ABOUT */
+    .about-section { padding: 80px 50px; border-top: 1px solid #1a1a2e; }
+    .about-tag { font-family: 'DM Mono', monospace; font-size: 11px; color: #00d4ff; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 12px; }
+    .about-title { font-size: clamp(28px, 4vw, 48px); font-weight: 800; letter-spacing: -1px; margin-bottom: 32px; }
+    .about-title span { color: #00d4ff; }
+    .about-grid { display: flex; gap: 60px; }
+    .about-text { flex: 1.2; }
+    .about-text p { color: #888; line-height: 1.9; margin-bottom: 16px; font-size: 15px; }
+    .about-text p strong { color: #ffffff; }
+    .about-skills { flex: 1; }
+    .skills-label { font-family: 'DM Mono', monospace; font-size: 11px; color: #555; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px; }
+    .skill-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-left: 2px solid #1a1a2e; font-family: 'DM Mono', monospace; font-size: 13px; color: #888; margin-bottom: 6px; }
+    .skill-item:hover { border-left-color: #00d4ff; color: #ffffff; padding-left: 20px; }
+    .skill-num { font-size: 10px; color: #444; }
+
+    /* PROJECTS */
+    .projects-section { padding: 80px 50px; background: #0f0f1a; border-top: 1px solid #1a1a2e; border-bottom: 1px solid #1a1a2e; }
+    .projects-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 32px; }
+    .projects-tag { font-family: 'DM Mono', monospace; font-size: 11px; color: #00d4ff; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 8px; }
+    .projects-title { font-size: clamp(24px, 3vw, 40px); font-weight: 800; letter-spacing: -1px; }
+    .projects-title span { color: #00d4ff; }
+    .projects-count { font-family: 'DM Mono', monospace; font-size: 12px; color: #555; }
+
+    /* BENTO GRID */
+    .bento { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 12px; }
+    .card { background: #0b0a17; border: 1px solid #1a1a2e; border-radius: 12px; padding: 24px; }
+    .card.featured { grid-row: span 2; padding: 32px; }
+    .card:hover { border-color: #00d4ff; }
+    .card-num { font-family: 'DM Mono', monospace; font-size: 10px; color: #444; letter-spacing: 2px; margin-bottom: 10px; }
+    .card-icon { font-size: 22px; margin-bottom: 14px; display: block; width: 36px; height: 36px; }
+    .card-icon img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
+    .card.featured .card-icon { font-size: 28px; width: 44px; height: 44px; margin-bottom: 18px; }
+    .card-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .card.featured .card-title { font-size: 20px; margin-bottom: 12px; }
+    .card-desc { font-size: 13px; color: #888; line-height: 1.7; margin-bottom: 16px; }
+    .card.featured .card-desc { font-size: 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-family: 'DM Mono', monospace; font-size: 10px; padding: 3px 8px; background: #0f0f1a; color: #00d4ff; border: 1px solid #1a1a2e; border-radius: 4px; }
+    .tag-wip { color: #eab308; border-color: rgba(234,179,8,0.3); background: rgba(234,179,8,0.05); }
+
+    /* FOOTER */
+    footer { padding: 24px 50px; display: flex; align-items: center; justify-content: space-between; font-family: 'DM Mono', monospace; font-size: 12px; color: #444; border-top: 1px solid #1a1a2e; }
+    footer span { color: #00d4ff; }
+    .footer-line { width: 60px; height: 1px; background: linear-gradient(90deg, #00d4ff, #7c3aed); }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo"><strong>RFT</strong>.dev</div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="pages/blog.html">Blog</a></li>
+      <li><a href="pages/gallery.html">Gallery</a></li>
+      <li><a href="pages/contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-main">
+      <!-- LEFT -->
+      <article>
+        <p class="hero-eyebrow">Mobile Developer · Unsrat · Manado</p>
+        <h1 class="hero-name">
+          <span class="line-1">Randi</span><br>
+          <span class="line-2">Franco</span><br>
+          <span class="line-3">Taroreh</span>
+        </h1>
+        <div class="hero-role">
+          <div class="hero-role-line"></div>
+          <span style="color: #ffffff;">Mobile Developer</span>
+          <span style="color: #444;">·</span>
+          <span>Informatika Student</span>
+          <span style="color: #444;">·</span>
+          <span>UNITY Member</span>
+        </div>
+      </article>
+
+      <!-- RIGHT: foto + stats -->
+      <aside class="hero-right">
+        <figure style="position: relative; margin: 0;">
+          <img src="assets/img/Profile_Picture3.png" alt="Randi Franco Taroreh" class="hero-photo"/>
+          <figcaption class="glitch-badge">RFT.DEV / 2026</figcaption>
+        </figure>
+        <div class="hero-info-card">
+          <div class="hero-info-item">
+            <p class="hero-info-num">8+</p>
+            <p class="hero-info-label">Projects</p>
+          </div>
+          <div class="hero-info-item">
+            <p class="hero-info-num">S4</p>
+            <p class="hero-info-label">Semester</p>
+          </div>
+          <div class="hero-info-item">
+            <p class="hero-info-num">UNITY</p>
+            <p class="hero-info-label">UKM</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="hero-bottom">
+      <p class="hero-desc">
+        Mahasiswa Informatika di Universitas Sam Ratulangi, fokus di
+        <strong>Mobile Development</strong>. Aktif di <strong>UNITY</strong> (Unsrat IT Community)
+        dan terus belajar membangun aplikasi yang berdampak nyata.
+      </p>
+      <div class="hero-cta">
+        <a href="pages/contact.html" class="btn-primary">Get in Touch →</a>
+        <a href="pages/gallery.html" class="btn-secondary">View Projects</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ABOUT -->
+    <section class="about-section">
+      <p class="about-tag">About Me</p>
+      <h2 class="about-title">Who I <span>Am</span></h2>
+      <div class="about-grid">
+        <article class="about-text">
+          <p>Halo! Gue <strong>Randi Franco Taroreh</strong>, mahasiswa Program Studi Informatika Fakultas Teknik Universitas Sam Ratulangi, semester 4. Gue passionate di bidang <strong>Mobile Development</strong> dan terus belajar setiap harinya.</p>
+          <p>Gue aktif sebagai anggota <strong>UNITY (Unsrat IT Community)</strong> dengan fokus di divisi Mobile Development — belajar bareng, share ilmu, dan mengerjakan project bersama orang-orang yang punya passion yang sama.</p>
+          <p>Masih banyak yang perlu dipelajari, tapi itulah yang bikin exciting.</p>
+        </article>
+        <aside class="about-skills">
+          <p class="skills-label">// Tech Stack</p>
+          <div class="skill-item"><span class="skill-num">01</span> Flutter / Dart</div>
+          <div class="skill-item"><span class="skill-num">02</span> HTML & CSS</div>
+          <div class="skill-item"><span class="skill-num">03</span> JavaScript</div>
+          <div class="skill-item"><span class="skill-num">04</span> Git & GitHub</div>
+          <div class="skill-item"><span class="skill-num">05</span> Mobile Dev</div>
+          <div class="skill-item"><span class="skill-num">06</span> UI/UX Basics</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="projects-section">
+      <div class="projects-header">
+        <div>
+          <p class="projects-tag">Selected Work</p>
+          <h2 class="projects-title">My <span>Projects</span></h2>
+        </div>
+        <p class="projects-count">08 projects total</p>
+      </div>
+
+      <div class="bento">
+        <article class="card featured">
+          <p class="card-num">01 / FEATURED</p>
+          <span class="card-icon"><img src="assets/app_icons/StudentCorner.png" alt="Student Corner"/></span>
+          <h3 class="card-title">Student Corner</h3>
+          <p class="card-desc">Platform berbagi cerita khusus mahasiswa — ruang di mana mahasiswa bisa saling berbagi pengalaman, curhatan, dan informasi seputar perkuliahan kepada sesama mahasiswa di kampus.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Firebase</span><span class="tag">Mobile</span></div>
+        </article>
+
+        <article class="card">
+          <p class="card-num">02</p>
+          <span class="card-icon"><img src="assets/app_icons/TodoList.png" alt="TodoList"/></span>
+          <h3 class="card-title">TodoList App</h3>
+          <p class="card-desc">Manajemen tugas harian dengan fitur tambah, edit, hapus, dan tandai selesai.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span></div>
+        </article>
+
+        <article class="card">
+          <p class="card-num">03</p>
+          <span class="card-icon"><img src="assets/app_icons/HabitTracker.png" alt="Habit Tracker"/></span>
+          <h3 class="card-title">Habit Tracker</h3>
+          <p class="card-desc">Tracking kebiasaan harian dengan streak counter dan visualisasi progress.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span></div>
+        </article>
+
+        <article class="card">
+          <p class="card-num">04</p>
+          <span class="card-icon"><img src="assets/app_icons/Schedify.png" alt="Schedify"/></span>
+          <h3 class="card-title">Schedify</h3>
+          <p class="card-desc">Kalender sederhana untuk kegiatan harian dengan notifikasi otomatis.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span></div>
+        </article>
+
+        <article class="card">
+          <p class="card-num">05</p>
+          <span class="card-icon" style="font-size: 22px; display:flex; align-items:center;">🌐</span>
+          <h3 class="card-title">Personal Homepage</h3>
+          <p class="card-desc">Website portfolio ini sendiri. Dibangun murni HTML, CSS, dan Vanilla JS.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div>
+        </article>
+
+        <article class="card" style="grid-column: 1 / -1;">
+          <p class="card-num">06 / IN PROGRESS</p>
+          <span class="card-icon" style="font-size: 22px; display:flex; align-items:center;">🏆</span>
+          <h3 class="card-title">Best In Battle (BIB)</h3>
+          <p class="card-desc">Platform manajemen turnamen berbasis web — generik untuk olahraga, esports, hingga kompetisi akademik. Mendukung dua mode: <strong>Bracket Single Elimination</strong> dan <strong>Poin (Papan Skor Digital)</strong>. Sistem role: Guest, Member, Organizer, Admin.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag tag-wip">⚡ In Progress</span></div>
+        </article>
+
+        <article class="card">
+          <p class="card-num">07 / IN PROGRESS</p>
+          <span class="card-icon" style="font-size: 22px; display:flex; align-items:center;">📸</span>
+          <h3 class="card-title">Silent Memory Photography</h3>
+          <p class="card-desc">Website bisnis fotografi untuk wisudawan — booking paket pemotretan via web dengan WhatsApp otomatis.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span><span class="tag tag-wip">⚡ In Progress</span></div>
+        </article>
+
+        <article class="card">
+          <p class="card-num">08 / IN PROGRESS</p>
+          <span class="card-icon"><img src="assets/app_icons/Vaultin.png" alt="Vaultin"/></span>
+          <h3 class="card-title">Vaultin</h3>
+          <p class="card-desc">Aplikasi penyimpan data kecil tapi krusial — terstruktur, aman, dan mudah dicari.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Local Storage</span><span class="tag tag-wip">⚡ In Progress</span></div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>Randi Franco Taroreh · Universitas Sam Ratulangi</span>
+    <div class="footer-line"></div>
+    <span>Built with HTML & CSS</span>
+  </footer>
+
+</body>
+</html>

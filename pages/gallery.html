@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery — Randi Franco Taroreh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Syne', sans-serif; background-color: #0b0a17; color: #ffffff; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 50px; background-color: #0b091a; border-bottom: 1px solid #1a1a2e; position: sticky; top: 0; z-index: 100; }
+    .nav-logo { font-size: 20px; color: #ffffff; font-family: 'DM Mono', monospace; }
+    .nav-logo strong { color: #00d4ff; }
+    .nav-links { display: flex; gap: 40px; }
+    .nav-links a { color: #888; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
+    .nav-links a.active { color: #ffffff; border-bottom: 1px solid #ffffff; padding-bottom: 2px; }
+    .nav-links a:hover { color: #ffffff; }
+
+    .page-header { padding: 60px 50px 40px; border-bottom: 1px solid #1a1a2e; }
+    .page-eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; color: #00d4ff; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 12px; }
+    .page-title { font-size: clamp(32px, 5vw, 56px); font-weight: 800; letter-spacing: -2px; }
+    .page-title span { color: #00d4ff; }
+    .page-subtitle { font-family: 'DM Mono', monospace; font-size: 13px; color: #555; margin-top: 12px; }
+
+    .page-content { padding: 40px 50px 60px; }
+
+    /* FILTER */
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
+    .filter-btn { padding: 8px 20px; background: #0f0f1a; border: 1px solid #1a1a2e; border-radius: 999px; color: #888; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 1px; cursor: pointer; }
+    .filter-btn.active, .filter-btn:hover { border-color: #00d4ff; color: #00d4ff; background: rgba(0,212,255,0.05); }
+
+    /* GRID */
+    .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* CARD */
+    .project-card { background: #0f0f1a; border: 1px solid #1a1a2e; border-radius: 12px; overflow: hidden; display: flex; flex-direction: row; min-height: 180px; }
+    .project-card:hover { border-color: #00d4ff; }
+
+    .card-img { width: 150px; min-width: 150px; background: #0b0a17; overflow: hidden; flex-shrink: 0; border-right: 1px solid #1a1a2e; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-img-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 36px; background: linear-gradient(135deg, #0f0f1a, #0b0a17); }
+
+    .card-content { flex: 1; padding: 18px; display: flex; flex-direction: column; min-width: 0; }
+    .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .card-icon { width: 36px; height: 36px; background: rgba(0,212,255,0.08); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .card-icon img { width: 100%; height: 100%; object-fit: contain; border-radius: 6px; }
+    .card-title { font-size: 15px; font-weight: 700; }
+    .card-type { font-family: 'DM Mono', monospace; font-size: 10px; color: #00d4ff; letter-spacing: 1px; }
+    .card-desc { font-size: 12px; color: #888; line-height: 1.65; margin-bottom: 10px; flex: 1; }
+    .card-features { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .feature { font-size: 11px; color: #888; display: flex; gap: 6px; }
+    .feature::before { content: '→'; color: #00d4ff; flex-shrink: 0; font-family: 'DM Mono', monospace; }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+    .tag { font-family: 'DM Mono', monospace; font-size: 10px; padding: 2px 7px; background: #0b0a17; color: #00d4ff; border: 1px solid #1a1a2e; border-radius: 4px; }
+    .status { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Mono', monospace; font-size: 10px; padding: 3px 10px; border-radius: 999px; }
+    .status-done { background: rgba(34,197,94,0.08); color: #22c55e; border: 1px solid rgba(34,197,94,0.25); }
+    .status-wip  { background: rgba(234,179,8,0.08); color: #eab308; border: 1px solid rgba(234,179,8,0.25); }
+    .status-dot  { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+    footer { padding: 24px 50px; display: flex; align-items: center; justify-content: space-between; font-family: 'DM Mono', monospace; font-size: 12px; color: #444; border-top: 1px solid #1a1a2e; }
+    footer span { color: #00d4ff; }
+    .footer-line { width: 60px; height: 1px; background: linear-gradient(90deg, #00d4ff, #7c3aed); }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo"><strong>RFT</strong>.dev</div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="page-header">
+    <div class="page-eyebrow">03 — My Work</div>
+    <h1 class="page-title">Project <span>Gallery</span></h1>
+    <p class="page-subtitle">// Kumpulan project yang pernah gue kerjain</p>
+  </header>
+
+  <main class="page-content">
+
+    <nav class="filter-bar">
+      <button class="filter-btn active" onclick="filterProjects('all', this)">All Projects</button>
+      <button class="filter-btn" onclick="filterProjects('mobile', this)">Mobile App</button>
+      <button class="filter-btn" onclick="filterProjects('web', this)">Web</button>
+      <button class="filter-btn" onclick="filterProjects('college', this)">College Task</button>
+    </nav>
+
+    <section class="gallery-grid" id="galleryGrid">
+
+      <!-- TodoList -->
+      <article class="project-card" data-category="mobile college">
+        <div class="card-img">
+          <img src="../assets/app_pictures/TodoList.png" alt="TodoList"
+               onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>✅</div>'"/>
+        </div>
+        <div class="card-content">
+          <div class="card-header">
+            <div class="card-icon"><img src="../assets/app_icons/TodoList.png" alt="" onerror="this.parentElement.innerHTML='✅'"/></div>
+            <div>
+              <div class="card-title">TodoList App</div>
+              <div class="card-type">MOBILE APP · FLUTTER</div>
+            </div>
+          </div>
+          <p class="card-desc">Aplikasi manajemen tugas harian. Simple tapi fungsional — inti dari belajar adalah membangun sesuatu yang bekerja.</p>
+          <div class="card-features">
+            <div class="feature">Tambah, edit, dan hapus task</div>
+            <div class="feature">Tandai task sebagai selesai</div>
+            <div class="feature">Persistent local storage</div>
+          </div>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">SharedPrefs</span></div>
+          <span class="status status-done"><span class="status-dot"></span>Completed</span>
+        </div>
+      </article>
+
+      <!-- Habit Tracker -->
+      <article class="project-card" data-category="mobile college">
+        <div class="card-img">
+          <img src="../assets/app_pictures/HabitTracker.png" alt="Habit Tracker"
+               onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🎯</div>'"/>
+        </div>
+        <div class="card-content">
+          <div class="card-header">
+            <div class="card-icon"><img src="../assets/app_icons/HabitTracker.png" alt="" onerror="this.parentElement.innerHTML='🎯'"/></div>
+            <div>
+              <div class="card-title">Habit Tracker</div>
+              <div class="card-type">MOBILE APP · FLUTTER</div>
+            </div>
+          </div>
+          <p class="card-desc">Aplikasi untuk membangun dan melacak kebiasaan positif harian dengan sistem streak dan visualisasi progress.</p>
+          <div class="card-features">
+            <div class="feature">Set target kebiasaan harian</div>
+            <div class="feature">Streak counter untuk konsistensi</div>
+            <div class="feature">Visualisasi progress mingguan</div>
+            <div class="feature">Notifikasi pengingat</div>
+          </div>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Local DB</span></div>
+          <span class="status status-done"><span class="status-dot"></span>Completed</span>
+        </div>
+      </article>
+
+      <!-- Student Corner -->
+      <article class="project-card" data-category="mobile college">
+        <div class="card-img">
+          <img src="../assets/app_pictures/StudentCorner.png" alt="Student Corner"
+               onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🎓</div>'"/>
+        </div>
+        <div class="card-content">
+          <div class="card-header">
+            <div class="card-icon"><img src="../assets/app_icons/StudentCorner.png" alt="" onerror="this.parentElement.innerHTML='🎓'"/></div>
+            <div>
+              <div class="card-title">Student Corner</div>
+              <div class="card-type">MOBILE APP · FLUTTER</div>
+            </div>
+          </div>
+          <p class="card-desc">Platform berbagi cerita khusus mahasiswa — berbagi pengalaman, curhatan, dan informasi seputar perkuliahan.</p>
+          <div class="card-features">
+            <div class="feature">Posting cerita & curhatan perkuliahan</div>
+            <div class="feature">Baca cerita dari mahasiswa lain</div>
+            <div class="feature">Berbagi informasi penting seputar kampus</div>
+          </div>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Firebase</span></div>
+          <span class="status status-done"><span class="status-dot"></span>Completed</span>
+        </div>
+      </article>
+
+      <!-- Schedify -->
+      <article class="project-card" data-category="mobile college">
+        <div class="card-img">
+          <img src="../assets/app_pictures/Schedify.png" alt="Schedify"
+               onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>📅</div>'"/>
+        </div>
+        <div class="card-content">
+          <div class="card-header">
+            <div class="card-icon"><img src="../assets/app_icons/Schedify.png" alt="" onerror="this.parentElement.innerHTML='📅'"/></div>
+            <div>
+              <div class="card-title">Schedify</div>
+              <div class="card-type">MOBILE APP · FLUTTER</div>
+            </div>
+          </div>
+          <p class="card-desc">Aplikasi kalender sederhana untuk manajemen kegiatan harian dengan pengingat tepat waktu.</p>
+          <div class="card-features">
+            <div class="feature">Tambah kegiatan di tanggal tertentu</div>
+            <div class="feature">Notifikasi otomatis sesuai jadwal</div>
+            <div class="feature">Tampilan kalender bulanan</div>
+          </div>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Notifications</span></div>
+          <span class="status status-done"><span class="status-dot"></span>Completed</span>
+        </div>
+      </article>
+
+      <!-- Vaultin -->
+      <article class="project-card" data-category="mobile">
+        <div class="card-img">
+          <img src="../assets/app_pictures/Vaultin.png" alt="Vaultin"
+               onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>📦</div>'"/>
+        </div>
+        <div class="card-content">
+          <div class="card-header">
+            <div class="card-icon"><img src="../assets/app_icons/Vaultin.png" alt="" onerror="this.parentElement.innerHTML='📦'"/></div>
+            <div>
+              <div class="card-title">Vaultin</div>
+              <div class="card-type">MOBILE APP · FLUTTER</div>
+            </div>
+          </div>
+          <p class="card-desc">Aplikasi penyimpan data kecil tapi krusial — terstruktur, aman, dan mudah dicari. App harus lebih "ingat" daripada user.</p>
+          <div class="card-features">
+            <div class="feature">Simpan data sebagai record terstruktur</div>
+            <div class="feature">Timeline view & retrieval-first UI</div>
+            <div class="feature">Offline-first & local encryption</div>
+          </div>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Encryption</span></div>
+          <span class="status status-wip"><span class="status-dot"></span>In Progress</span>
+        </div>
+      </article>
+
+      <!-- Personal Homepage -->
+      <article class="project-card" data-category="web college">
+        <div class="card-img">
+          <div class="card-img-placeholder">🌐</div>
+        </div>
+        <div class="card-content">
+          <div class="card-header">
+            <div class="card-icon">🌐</div>
+            <div>
+              <div class="card-title">Personal Homepage</div>
+              <div class="card-type">WEB · HTML / CSS / JS</div>
+            </div>
+          </div>
+          <p class="card-desc">Website portfolio ini sendiri. Mid Project matakuliah Web Programming. Dibangun murni HTML, CSS, dan Vanilla JS.</p>
+          <div class="card-features">
+            <div class="feature">Custom cursor & typing animation</div>
+            <div class="feature">4 halaman lengkap (Home, Blog, Gallery, Contact)</div>
+            <div class="feature">Responsive mobile design</div>
+          </div>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          <span class="status status-wip"><span class="status-dot"></span>In Progress</span>
+        </div>
+      </article>
+
+      <!-- Best In Battle -->
+      <article class="project-card" data-category="web college">
+        <div class="card-img">
+          <div class="card-img-placeholder">🏆</div>
+        </div>
+        <div class="card-content">
+          <div class="card-header">
+            <div class="card-icon">🏆</div>
+            <div>
+              <div class="card-title">Best In Battle (BIB)</div>
+              <div class="card-type">WEB · PHP / MYSQL</div>
+            </div>
+          </div>
+          <p class="card-desc">Platform manajemen turnamen berbasis web — generik untuk olahraga, esports, kompetisi akademik. Final Project Web Programming.</p>
+          <div class="card-features">
+            <div class="feature">Mode Bracket & Mode Poin</div>
+            <div class="feature">Sistem role: Guest, Member, Organizer, Admin</div>
+            <div class="feature">Generate & randomize bracket</div>
+          </div>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">PHP</span><span class="tag">MySQL</span></div>
+          <span class="status status-wip"><span class="status-dot"></span>In Progress</span>
+        </div>
+      </article>
+
+      <!-- Silent Memory -->
+      <article class="project-card" data-category="web">
+        <div class="card-img">
+          <div class="card-img-placeholder">📸</div>
+        </div>
+        <div class="card-content">
+          <div class="card-header">
+            <div class="card-icon">📸</div>
+            <div>
+              <div class="card-title">Silent Memory Photography</div>
+              <div class="card-type">WEB · HTML / CSS / JS</div>
+            </div>
+          </div>
+          <p class="card-desc">Website bisnis fotografi untuk wisudawan — booking paket pemotretan langsung via web dengan WhatsApp otomatis.</p>
+          <div class="card-features">
+            <div class="feature">Showcase paket pemotretan wisuda</div>
+            <div class="feature">Booking langsung via web</div>
+            <div class="feature">Floating WhatsApp button otomatis</div>
+          </div>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          <span class="status status-wip"><span class="status-dot"></span>In Progress</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <span>Randi Franco Taroreh · Universitas Sam Ratulangi</span>
+    <div class="footer-line"></div>
+    <span>Built with HTML & CSS</span>
+  </footer>
+
+  <script>
+    function filterProjects(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.project-card').forEach(card => {
+        const cats = card.getAttribute('data-category') || '';
+        card.style.display = (category === 'all' || cats.includes(category)) ? '' : 'none';
+      });
+    }
+  </script>
+
+</body>
+</html>
